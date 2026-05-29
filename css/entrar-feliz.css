@@ -1,0 +1,122 @@
+/* Estilo fofíssimo japonês (usado SOMENTE em entrar.html) */
+
+/* IMPORTANTE: garante que sobrescreve o CSS principal sem bagunçar outras páginas */
+body.entrada{
+  background:#0a0614 !important;
+}
+
+
+/* Fundo mais “kawaii” */
+body.entrada::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,155,245,0.18), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(138,80,255,0.22), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(255,255,255,0.06), transparent 30%);
+  pointer-events:none;
+}
+
+body.entrada .stars{
+  opacity:0.18;
+  background-image:radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+}
+
+/* Card super fofo */
+body.entrada .glass.cute-entry{
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border:1px solid rgba(196, 127, 255, 0.35);
+  box-shadow:
+    0 30px 110px rgba(122,44,255,0.25),
+    0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+  border-radius:34px;
+}
+
+body.entrada .entry-art{
+  border-radius:22px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.55),
+    0 0 0 6px rgba(185,125,255,0.08);
+  transform:translateY(0) rotate(-1deg);
+}
+
+body.entrada .entry-art:hover{
+  transform:translateY(-10px) scale(1.05) rotate(1deg);
+}
+
+/* Título kawaii com glow roxo */
+body.entrada .cute-entry h1{
+  font-family: 'Pacifico', cursive;
+  letter-spacing:0.03em;
+  text-shadow:
+    0 0 22px rgba(190,120,255,0.45),
+    0 0 3px rgba(255,255,255,0.22);
+  font-size:48px;
+}
+
+body.entrada .lead,
+body.entrada .sub{
+  font-family:'Nunito', sans-serif;
+}
+
+body.entrada .lead{
+  color:#ffd6ff;
+  text-shadow:0 0 10px rgba(177,110,255,0.18);
+}
+
+body.entrada .sub{
+  color:#f0d0ff;
+  opacity:1;
+}
+
+/* Botão bem japonês */
+body.entrada .btn.big{
+  background: linear-gradient(90deg, #5b1cff, #ff63da);
+  border:1px solid rgba(255, 130, 229, 0.5);
+  box-shadow:
+    0 14px 46px rgba(255,99,218,0.28),
+    0 0 24px rgba(122,44,255,0.22);
+  position:relative;
+}
+
+body.entrada .btn.big::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:32px;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 35%);
+  opacity:0.65;
+  pointer-events:none;
+}
+
+body.entrada .btn.big:hover{
+  filter:saturate(1.08) brightness(1.06);
+  transform:translateY(-3px) scale(1.03);
+}
+
+/* Corações com brilho fofo */
+body.entrada .hearts span{
+  color:#ff5fd8;
+  text-shadow:
+    0 0 18px rgba(255,99,218,0.55),
+    0 0 5px rgba(255,255,255,0.25);
+}
+
+body.entrada .hearts span{
+  font-size:32px;
+  animation-duration:3.6s;
+}
+
+
+/* Mobile */
+@media (max-width:720px){
+  body.entrada .glass.cute-entry{
+    border-radius:26px;
+    padding:18px;
+  }
+  body.entrada .cute-entry h1{ font-size:36px; }
+  body.entrada .btn.big{ width:75%; }
+}
+

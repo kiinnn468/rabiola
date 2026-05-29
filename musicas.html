@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coisas Manaieiras </title>
+  <link rel="shortcut icon" href="img/goku.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="music-body">
+  
+  <div class="stars"></div>
+  <div class="twinkle"></div>
+  <main class="spotify-box">
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h1>Coisinhas fofas 💥🤟 </h1>
+        <p style="color:#9a9a9a;margin-top:6px">Bora, ver os negocios,aí </p>
+      </div>
+      <img src="img/sonic.gif" alt="anime" class="entry-art">
+
+    </header>
+
+    <section class="music-list">
+      <a class="music-card" href="bluehair.html">
+        <img src="img/tv.jpeg" alt="Blue Hair">
+        <div class="info">
+          <h2>Blue Hair</h2>
+          <p>TV Girl</p>
+          <span class="play-note">Abrir a página da música</span>
+        </div>
+      </a>
+
+      <a class="music-card" href="lovers.html">
+        <img src="img/rock.jpeg" alt="Lovers Rock">
+        <div class="info">
+          <h2>Lovers Rock</h2>
+          <p>TV Girl</p>
+          <span class="play-note">Abrir a página da música</span>
+        </div>
+      </a>
+
+      <a class="music-card" href="galeria.html">
+        <img src="img/anime.jpeg" alt="Galeria de Imagens">
+        <div class="info">
+          <h2>Galeria</h2>
+          <p>Imagens fofas</p>
+          <span class="play-note">Ver somente imagens</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <div class="gif-bg">
+    <div class="tenor-gif-embed" data-postid="14535488" data-share-method="host" data-aspect-ratio="1.78771" data-width="100%"><a href="https://tenor.com/view/hi-score-girl-girl-fight-battle-street-fighter-gif-14535488">Hi Score Girl Girl GIF</a>from <a href="https://tenor.com/search/hi+score+girl-gifs">Hi Score Girl GIFs</a></div>
+  </div>
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+<!-- PARTICULAS -->
+<canvas id="particles"></canvas>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let mouse = {
+  x: null,
+  y: null
+};
+
+window.addEventListener("mousemove", (e) => {
+  mouse.x = e.x;
+  mouse.y = e.y;
+
+  for(let i = 0; i < 3; i++){
+    particles.push(new Particle());
+  }
+});
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Particle{
+  constructor(){
+    this.x = mouse.x;
+    this.y = mouse.y;
+    this.size = Math.random() * 5 + 1;
+    this.speedX = Math.random() * 3 - 1.5;
+    this.speedY = Math.random() * 3 - 1.5;
+
+    const colors = [
+      "#ff0080",
+      "#00ffff",
+      "#8a2be2",
+      "#ffffff",
+      "#00ff99"
+    ];
+
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.size -= 0.05;
+  }
+
+  draw(){
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+const particles = [];
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  for(let i = 0; i < particles.length; i++){
+    particles[i].update();
+    particles[i].draw();
+
+    if(particles[i].size <= 0.3){
+      particles.splice(i,1);
+      i--;
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria ♡</title>
+  <link rel="shortcut icon" href="img/goku.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="music-body">
+  <div class="stars"></div>
+  <div class="twinkle"></div>
+  <main class="spotify-box gallery-page">
+    <header class="gallery-header">
+      <h1>Galeria de Imagens</h1>
+      <p>Fotos da princesa💥.</p>
+    </header>
+
+    <section class="gallery-grid">
+      <figure>
+        <img src="img/sono.jpeg" alt="Soninho bom">
+        <figcaption>Soninho bom</figcaption>
+      </figure>
+      <figure>
+        <img src="img/onibus.jpeg" alt="Menino bonito">
+        <figcaption>Menino bonito</figcaption>
+      </figure>
+      <figure>
+        <img src="img/trapa.jpeg" alt="Menino macaco">
+        <figcaption>Menino macaco</figcaption>
+      </figure>
+      <figure>
+        <img src="img/sonoo.jpeg" alt="Bebê com soninho">
+        <figcaption>Bebê com soninho</figcaption>
+      </figure>
+      <figure>
+        <img src="img/bus.jpeg" alt="Bus">
+        <figcaption>Bus</figcaption>
+      </figure>
+      <figure>
+        <img src="img/buus.jpeg" alt="Outro">
+        <figcaption>Bus sono</figcaption>
+      </figure>
+       <figure>
+          <img src="img/roblox.jpeg" alt="Outro">
+          <figcaption>Divas</figcaption>
+        </figure>
+              <figure>
+                <img src="img/call.jpeg" alt="Outro">
+                <figcaption>Call</figcaption>
+              </figure>
+               <figure>
+                  <img src="img/67.jpeg" alt="Outro">
+                  <figcaption>67</figcaption>
+                </figure>
+                 
+    </section>
+
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-content">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">×</button>
+        <img id="lightboxImage" src="" alt="">
+        <p id="lightboxCaption"></p>
+      </div>
+    </div>
+
+    <a class="btn" href="musicas.html">voltar</a>
+  </main>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-grid img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    const closeLightbox = () => lightbox.classList.remove('open');
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  </script>
+</body>
+
+<!-- os bagulhos na tela -->
+<canvas id="particles"></canvas>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let mouse = {
+  x: null,
+  y: null
+};
+
+window.addEventListener("mousemove", (e) => {
+  mouse.x = e.x;
+  mouse.y = e.y;
+
+  for(let i = 0; i < 3; i++){
+    particles.push(new Particle());
+  }
+});
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Particle{
+  constructor(){
+    this.x = mouse.x;
+    this.y = mouse.y;
+    this.size = Math.random() * 5 + 1;
+    this.speedX = Math.random() * 3 - 1.5;
+    this.speedY = Math.random() * 3 - 1.5;
+
+    const colors = [
+      "#ff0080",
+      "#00ffff",
+      "#8a2be2",
+      "#ffffff",
+      "#00ff99"
+    ];
+
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.size -= 0.05;
+  }
+
+  draw(){
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+const particles = [];
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  for(let i = 0; i < particles.length; i++){
+    particles[i].update();
+    particles[i].draw();
+
+    if(particles[i].size <= 0.3){
+      particles.splice(i,1);
+      i--;
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+
+</script>
+</html>

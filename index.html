@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SÓ ARRASO </title>
+<link rel="shortcut icon" href="img/goku.png" type="image/x-icon">
+
+ 
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/entrar-feliz.css">
+
+</head>
+
+<body class="entrada">
+
+  <div class="stars"></div>
+  <div class="twinkle"></div>
+
+<main class="glass cute-entry">
+    <div class="entry-left">
+      <img src="img/hi.gif" alt="anime" class="entry-art">
+    </div>
+
+
+    <div class="entry-right">
+      <h1> Bem vindo, alemão</h1>
+      <p class="lead">So arraso</p>
+      <p class="sub">clica e veja o melhor site desse mundo.</p>
+      <a class="btn big" href="musicas.html">Entrar</a>
+    </div>
+  </main>
+
+  <div class="hearts" aria-hidden="true">
+    <span>❤</span>
+
+    <span>❤</span>
+    <span>❤</span>
+  </div>
+
+  <div class="gif-bg" aria-hidden="true">
+    <img class="bg-gif" src="img/silencio.gif" alt="" />
+  </div>
+</body>
+<!-- PARTICULAS -->
+<canvas id="particles"></canvas>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let mouse = {
+  x: null,
+  y: null
+};
+
+window.addEventListener("mousemove", (e) => {
+  mouse.x = e.x;
+  mouse.y = e.y;
+
+  for(let i = 0; i < 3; i++){
+    particles.push(new Particle());
+  }
+});
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Particle{
+  constructor(){
+    this.x = mouse.x;
+    this.y = mouse.y;
+    this.size = Math.random() * 5 + 1;
+    this.speedX = Math.random() * 3 - 1.5;
+    this.speedY = Math.random() * 3 - 1.5;
+
+    const colors = [
+      "#ff0080",
+      "#00ffff",
+      "#8a2be2",
+      "#ffffff",
+      "#00ff99"
+    ];
+
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.size -= 0.05;
+  }
+
+  draw(){
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+const particles = [];
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  for(let i = 0; i < particles.length; i++){
+    particles[i].update();
+    particles[i].draw();
+
+    if(particles[i].size <= 0.3){
+      particles.splice(i,1);
+      i--;
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</html>
+
